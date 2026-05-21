@@ -1,0 +1,105 @@
+{
+    "0": {
+        "id": "0",
+        "title": "",
+        "active": "1",
+        "style": "",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "1",
+        "fields": {
+            "0": {
+                "title": "",
+                "id": "1",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-top:-4.5%",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"margin-left:540px;\"><p align=\"center\" style=\"line-height:1.5em;\"> <p> Tunis le : <span  class=\"{date_document}\"></span> </p> <p editable=\"false\"> Mr : <span disabled class=\"{client_name}\"></span> </p></p></div>"
+            }
+        }
+    },
+    "1": {
+        "id": "1",
+        "title": "",
+        "active": "1",
+        "style": "background-color:#cf4929;color:white;text-align:center;padding:10px;page-break-before:always",
+        "style-pdf" : "background-color:#cf4929;color:white;text-align:center;padding:10px;page-break-before:always;margin-top:-4.5%",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "2",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-top:-4.5%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p>Monsieur,</p><p>Suite à votre demande concernant l'acquisition de l'appartement <strong><span  class=\"{property_name}\"></span></strong> de type <span  class=\"{property_type}\"></span> <span  class=\"{parking}\"></span> de la <strong> <span  class=\"{project_name}\"></span></strong> sis à <span  class=\"{project_address}\"></span>, veuillez trouver ci-après notre meilleure offre de prix.</p></div>"
+            }
+        }
+    },
+    "2": {
+        "id": "2",
+        "title": "",
+        "active": "1",
+        "style": "color:black;padding:10px;padding:10px;page-break-before:always;font-size:16px",
+        "tag": "",
+        "hasLists": "1",
+        "ordre": "3",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "color:#5B9BD5;",
+                "style": "",
+                "active": "1",
+                "type": "properties",
+                "data": {}
+            }
+        }
+    },
+    "3": {
+        "id": "3",
+        "title": "",
+        "active": "1",
+        "style": "background-color:#cf4929;color:white;text-align:center;padding:10px;",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "4",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "p",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<p> Cette offre reste valable pour un délai d’un mois de la date d’établissement de la présente. Elle ne constitue, en aucun cas, une réservation.<br>En espérant que cette offre recevra votre agrément, nous vous prions d’agréer, Monsieur, nos salutations distinguées.</p>"
+            },
+            "1": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf": "margin-top:-1.9%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p align=\"center\" style=\"margin-left:275px;font-size:18px;\"><strong>SOCIETE IMMOBILIERE ET DE PARTICIPATIONS</strong></p></div>"
+            }
+        }
+    }
+}

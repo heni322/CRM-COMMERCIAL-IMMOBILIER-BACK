@@ -1,0 +1,257 @@
+{
+    "0": {
+        "id": "0",
+        "title": "",
+        "active": "1",
+        "style": "",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "1",
+        "fields": {
+            "0": {
+                "title": "",
+                "id": "1",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-top:-4.5%",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"margin-left:540px;\"><p align=\"center\" style=\"line-height:1.5em;\"><u>بين الممضيين أسفله :</u></p></div>"
+            }
+        }
+    },
+    "1": {
+        "id": "1",
+        "title": "",
+        "active": "1",
+        "style": "",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "2",
+        "fields": {
+            "0": {
+                "title": "",
+                "id": "1",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"\"><p>(1 الشركة العقـارية وللمساهمـات، شركة  خفية  الإسـم رأس مالـها 5.500.000 دينارا، مرسمـة بالسجـل التجـاري  تحـت  عدد 1996 13322B ، المعرف الجبائي 000 M-P-2058 D، وثائقها مودعة بإدارة الملكية العقارية بتونس مجلد 87 عدد 10، مقرها الإجتماعي بتونس 14 نهج مصمودة - ميتوال فيل - يمثلها مديرها العام السيد محمد سفيان الشواشي.</p></div>"
+            },
+            "1": {
+                "title": "",
+                "id": "2",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"\"><p><u>بصفتها البائعة، من جهة،</u></p></div>"
+            },
+            "2": {
+                "title": "",
+                "id": "3",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"\"><p>(2 السيد ………،تونسي الجنسية، مولود في 16 اكتوبر 1975بمنزل تميم، المهنة طبيب مختص, صاحب بطاقة التعريف الوطنية عدد        المؤرخة في 01 افريل 2022 والقاطن بشارع فرنسا .</p></div>"
+            },
+            "3": {
+                "title": "",
+                "id": "3",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"\"><p><u> بصفتها المشترية، من جهة اخرى،</u></p></div>"
+            },
+            "4": {
+                "title": "",
+                "id": "1",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "",
+                "active": "0",
+                "type": "text",
+                "src": "",
+                "data": "<div style=\"margin-left:540px;\"><p align=\"center\" style=\"line-height:1.5em;\"><u>توطئـــــــة : </u></p></div>"
+            }
+        }
+    },
+    "2": {
+        "id": "2",
+        "title": "",
+        "active": "1",
+        "style": "background-color:#cf4929;color:white;text-align:center;padding:10px;page-break-before:always",
+        "style-pdf" : "background-color:#cf4929;color:white;text-align:center;padding:10px;page-break-before:always;margin-top:-4.5%",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "3",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-left:3%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p>Suite à votre demande concernant l'acquisition ci-dessous :</p></div>"
+            },
+            "1": {
+                "id": "1",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-left:3.5%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p>Les travaux de construction du complexe immobilier sont achevés.</p></div>"
+            }
+        }
+    },
+    "3": {
+        "id": "3",
+        "title": "",
+        "active": "1",
+        "style": "color:black;padding:10px;padding:10px;page-break-before:always;font-size:16px",
+        "tag": "",
+        "hasLists": "1",
+        "ordre": "4",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "color:#5B9BD5;",
+                "style": "",
+                "active": "1",
+                "type": "properties",
+                "data": {}
+            }
+        }
+    },
+    "4": {
+        "id": "4",
+        "title": "",
+        "active": "1",
+        "style": "background-color:#cf4929;color:white;text-align:center;padding:10px;",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "5",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "p",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-left:3.5%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<p> Cette réservation reste valable dans les conditions ci-après :</p>"
+            }
+        }
+    },
+    "5": {
+        "id": "5",
+        "title": "",
+        "active": "1",
+        "style": "color:black;padding:10px;padding:10px;page-break-before:always;font-size:16px",
+        "tag": "",
+        "hasLists": "1",
+        "ordre": "6",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "color:#5B9BD5;",
+                "style": "",
+                "active": "1",
+                "type": "echeances",
+                "data": {}
+            }
+        }
+    },
+    "6": {
+        "id": "6",
+        "title": "",
+        "active": "1",
+        "style": "background-color:#cf4929;color:white;text-align:center;padding:10px;page-break-before:always",
+        "style-pdf" : "background-color:#cf4929;color:white;text-align:center;padding:10px;page-break-before:always;",
+        "tag": "",
+        "hasLists": "0",
+        "ordre": "7",
+        "fields": {
+            "0": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-left:3.5%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p>- Cette réservation devient nulle de façon systématique au cas où la totalité du prix du local  et des frais n’a pas été réglée au plus tard le <span  class=\"{date_document}\"></span> </p></div>"
+            },
+            "1": {
+                "id": "1",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-left:3.5%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div>- En cas de désistement avant le <span  class=\"{date_document}\"></span>  ou dans le cas où cette réservation devient nulle, la Société Immobilière et de Participations <<SIMPAR>> s 'engage à vous rembourser les avances perçues, 15 jours après la remise à ses services de la demande de désistement conformément au modèle adopté par la société.</p></div>"
+            },
+            "2": {
+                "id": "2",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf" : "margin-left:2.8%",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p>Veuillez agréer, <b>Monsieur</b>, l’expression de nos salutations distinguées.</p></div>"
+            },
+            "3": {
+                "id": "0",
+                "title": "",
+                "tag": "div",
+                "style-title": "",
+                "style": "",
+                "style-pdf": "",
+                "active": "1",
+                "type": "text",
+                "src": "",
+                "data": "<div><p align=\"center\" style=\"margin-left:275px;font-size:18px;\"><strong>Signature</strong></p></div>"
+            }
+        }
+    }
+}

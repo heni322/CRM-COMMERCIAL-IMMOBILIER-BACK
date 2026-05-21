@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# Laravel backend .gitignore
+# ---------------------------------------------------------------------------
+
+# Dependencies
+/vendor
+/node_modules
+
+# Build output / compiled assets
+/public/build
+/public/hot
+/public/storage
+/bootstrap/cache/*.php
+
+# Environment files (NEVER commit real secrets; .env.example stays tracked)
+.env
+.env.*
+!.env.example
+.env.backup
+auth.json
+
+# Application keys / certificates
+/storage/*.key
+*.pem
+
+# Storage runtime files (keep folder structure, ignore generated/user content)
+/storage/app/public/*
+/storage/app/Clients/*
+/storage/app/DProperty/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/debugbar
+# Preserve empty runtime directories
+!/storage/app/public/.gitkeep
+!/storage/framework/cache/.gitkeep
+!/storage/framework/sessions/.gitkeep
+!/storage/framework/testing/.gitkeep
+!/storage/framework/views/.gitkeep
+!/storage/logs/.gitkeep
+
+# Caches
+/.phpunit.cache
+.phpunit.result.cache
+
+# Local dev environments
+Homestead.json
+Homestead.yaml
+/.fleet
+/.idea
+/.vscode
+/.zed
+
+# Logs & debug output
+npm-debug.log
+yarn-error.log
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Third-party tooling
+/.anima
