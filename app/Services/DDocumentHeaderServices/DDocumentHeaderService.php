@@ -542,9 +542,39 @@ class DDocumentHeaderService
     public function showDataInPlaceholders(&$skeleton, $DDocumentHeader)
     {
         $placeholders = $this->placeHolderData($DDocumentHeader);
+        $this->migrateLegacyCivility($skeleton, $placeholders['client_civility'] ?? 'Monsieur');
         $this->changeDataPlaceholders($skeleton, $placeholders);
     }
 
+    /**
+     * Replace hardcoded "Monsieur"/"Mr / Mrs" in old cached skeletons
+     * with dynamic {client_civility} span so changeDataPlaceholders can fill it.
+     */
+    private function migrateLegacyCivility(array &$skeleton, string $civility): void
+    {
+        foreach ($skeleton as &$block) {
+            foreach ($block['fields'] as &$field) {
+                if (is_string($field['data'])) {
+                    // Direct replacement of hardcoded text with the actual civility value
+                    $field['data'] = str_replace(
+                        ['<p>Monsieur,</p>', '<p>Madame,</p>', 'Monsieur, nos salutations', 'Madame, nos salutations'],
+                        ['<p>' . $civility . ',</p>', '<p>' . $civility . ',</p>', $civility . ', nos salutations', $civility . ', nos salutations'],
+                        $field['data']
+                    );
+                    $field['data'] = str_replace(
+                        ['<b>Monsieur</b>', '<b>Madame</b>'],
+                        ['<b>' . $civility . '</b>', '<b>' . $civility . '</b>'],
+                        $field['data']
+                    );
+                    $field['data'] = str_replace('Mr / Mrs :', $civility . ' :', $field['data']);
+                    // Handle "Mr :" alone (old format)
+                    if (strpos($field['data'], 'Mr :') !== false && strpos($field['data'], '{client_civility}') === false) {
+                        $field['data'] = preg_replace('/(?<=>)\s*Mr\s*:/', ' ' . ($civility === 'Madame' ? 'Mme' : 'Mr') . ' :', $field['data']);
+                    }
+                }
+            }
+        }
+    }
     public function placeHolderData($DDocumentHeader)
     {
         $nature = PNature::where('nature', $DDocumentHeader->nature)->first();
@@ -560,6 +590,7 @@ class DDocumentHeaderService
             'society_name' => $DDocumentHeader->creator->name ?? '',
             'date_document' => Carbon::parse($DDocumentHeader->date_document)->format('d/m/Y'),
             'client_name' => $DDocumentHeader->client->name,
+            'client_civility' => $DDocumentHeader->client->civility === 'Mme' ? 'Madame' : 'Monsieur',
             'nature_document' => $nature->entitled,
             'property_name' => $documentLine[0]->entitled_property ?? null,
             'property_number' => $documentLine[0]->property->number ?? null,
@@ -585,24 +616,25 @@ class DDocumentHeaderService
             foreach ($block['fields'] as &$field) {
                 if (is_string($field['data'])) {
                     @$doc->loadHTML('<?xml encoding="utf-8" ?>' . $field['data']);
-                    $firstDivElements = $doc->getElementsByTagName('div');
-                    foreach ($firstDivElements as $div) {
-                        $spanElements = $div->getElementsByTagName('span');
-                        foreach ($array as $key => $value) {
-                            foreach ($spanElements as $targetElement) {
-                                if ($targetElement->getAttribute('class') == "{{$key}}") {
-                                    if (
-                                        $targetElement->nodeValue &&
-                                        $value == $targetElement->nodeValue
-                                    ) {
-                                        continue;
-                                    }
-                                    $targetElement->nodeValue = $value;
+                    $body = $doc->getElementsByTagName('body')->item(0);
+                    if (!$body) continue;
+                    $spanElements = $body->getElementsByTagName('span');
+                    foreach ($array as $key => $value) {
+                        foreach ($spanElements as $targetElement) {
+                            if ($targetElement->getAttribute('class') == "{{$key}}") {
+                                if ($targetElement->nodeValue && $value == $targetElement->nodeValue) {
+                                    continue;
                                 }
+                                $targetElement->nodeValue = $value;
                             }
                         }
-                        $field['data'] = $doc->saveHTML($div);
                     }
+                    // Save only the inner HTML of <body>, not the wrapper tags
+                    $innerHTML = '';
+                    foreach ($body->childNodes as $child) {
+                        $innerHTML .= $doc->saveHTML($child);
+                    }
+                    $field['data'] = $innerHTML;
                 }
             }
         }

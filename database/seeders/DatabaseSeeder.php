@@ -51,6 +51,8 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             PPieceSeeder::class,
             PTVASeeder::class,
+            // Project data (must run AFTER PStateSeeder, PPropertyTypeSeeder, PUsageTypeSeeder)
+            GalaxieIIProjectSeeder::class,
         ]);
     }
 }

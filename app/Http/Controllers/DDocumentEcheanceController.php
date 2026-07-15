@@ -51,10 +51,10 @@ class DDocumentEcheanceController extends Controller
         if (!$DDocumentHeader) {
             return response()->json(['message' => "Document non trouvé."], 404);
         }
-        if($DDocumentHeader->nature == 0)
-        {
-            return response()->json(['message' => "C'est un offre !"], 404);
-        }
+        // if($DDocumentHeader->nature == 0)
+        // {
+        //     return response()->json(['message' => "C'est une offre !"], 404);
+        // }
         $echeances = $this->DDocumentEcheanceModel::where('d_document_header_id',$id)->get();
         if (count($echeances))
         {

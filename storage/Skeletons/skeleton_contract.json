@@ -1,4 +1,4 @@
-{
+﻿{
     "0": {
         "id": "0",
         "title": "",
@@ -238,7 +238,7 @@
                 "active": "1",
                 "type": "text",
                 "src": "",
-                "data": "<div><p>Veuillez agréer, <b>Monsieur</b>, l’expression de nos salutations distinguées.</p></div>"
+                "data": "<div><p>Veuillez agréer, <b><span class=\"{client_civility}\"></span></b>, l’expression de nos salutations distinguées.</p></div>"
             },
             "3": {
                 "id": "0",

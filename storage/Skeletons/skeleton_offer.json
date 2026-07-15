@@ -1,4 +1,4 @@
-{
+﻿{
     "0": {
         "id": "0",
         "title": "",
@@ -18,7 +18,7 @@
                 "active": "0",
                 "type": "text",
                 "src": "",
-                "data": "<div style=\"margin-left:540px;\"><p align=\"center\" style=\"line-height:1.5em;\"> <p> Tunis le : <span  class=\"{date_document}\"></span> </p> <p editable=\"false\"> Mr : <span disabled class=\"{client_name}\"></span> </p></p></div>"
+                "data": "<div style=\"margin-left:540px;\"><p align=\"center\" style=\"line-height:1.5em;\"> <p> Tunis le : <span  class=\"{date_document}\"></span> </p> <p editable=\"false\"> <span class=\"{client_civility}\"></span> : <span disabled class=\"{client_name}\"></span> </p></p></div>"
             }
         }
     },
@@ -42,7 +42,7 @@
                 "active": "1",
                 "type": "text",
                 "src": "",
-                "data": "<div><p>Monsieur,</p><p>Suite à votre demande concernant l'acquisition de l'appartement <strong><span  class=\"{property_name}\"></span></strong> de type <span  class=\"{property_type}\"></span> <span  class=\"{parking}\"></span> de la <strong> <span  class=\"{project_name}\"></span></strong> sis à <span  class=\"{project_address}\"></span>, veuillez trouver ci-après notre meilleure offre de prix.</p></div>"
+                "data": "<div><p><span class=\"{client_civility}\"></span>,</p><p>Suite à votre demande concernant l'acquisition de l'appartement <strong><span  class=\"{property_name}\"></span></strong> de type <span  class=\"{property_type}\"></span> <span  class=\"{parking}\"></span> de la <strong> <span  class=\"{project_name}\"></span></strong> sis à <span  class=\"{project_address}\"></span>, veuillez trouver ci-après notre meilleure offre de prix.</p></div>"
             }
         }
     },
@@ -86,7 +86,7 @@
                 "active": "1",
                 "type": "text",
                 "src": "",
-                "data": "<p> Cette offre reste valable pour un délai d’un mois de la date d’établissement de la présente. Elle ne constitue, en aucun cas, une réservation.<br>En espérant que cette offre recevra votre agrément, nous vous prions d’agréer, Monsieur, nos salutations distinguées.</p>"
+                "data": "<p> Cette offre reste valable pour un délai d’un mois de la date d’établissement de la présente. Elle ne constitue, en aucun cas, une réservation.<br>En espérant que cette offre recevra votre agrément, nous vous prions d’agréer, <span class=\"{client_civility}\"></span>, nos salutations distinguées.</p>"
             },
             "1": {
                 "id": "0",

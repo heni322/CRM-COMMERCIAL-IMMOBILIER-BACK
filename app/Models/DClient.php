@@ -18,6 +18,7 @@ class DClient extends Model
 
     protected $fillable = [
         'name',
+        'civility',
         'email',
         'reference',
         'active',
