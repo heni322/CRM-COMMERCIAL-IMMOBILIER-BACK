@@ -163,6 +163,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/document/{id}/download', [DDocumentController::class, 'downloadDocument'])->middleware('can:view files');
         // Route::get('/image/{id}', [DImageController::class, 'viewImage'])->middleware('can:view files');
         Route::delete('/document/{id}', [DDocumentController::class, 'destroy'])->middleware('can:delete files');
+        Route::put('/document/{id}/status', [DDocumentController::class, 'updateStatus'])->middleware('can:edit files');
         Route::delete('/image/{id}', [DImageController::class, 'destroy'])->middleware('can:delete files');
     });
 

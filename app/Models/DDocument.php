@@ -12,6 +12,18 @@ class DDocument extends Model
 {
     use HasFactory, Filterable;
 
+    const STATUS_EN_ATTENTE = 'en_attente';
+    const STATUS_VALIDE = 'valide';
+    const STATUS_REFUSE = 'refuse';
+    const STATUS_EN_COURS = 'en_cours';
+
+    const STATUSES = [
+        self::STATUS_EN_ATTENTE,
+        self::STATUS_VALIDE,
+        self::STATUS_REFUSE,
+        self::STATUS_EN_COURS,
+    ];
+
     protected $fillable = [
         'name',
         'description',
@@ -19,7 +31,8 @@ class DDocument extends Model
         'user_id',
         'path',
         'documentable_type',
-        'documentable_id'
+        'documentable_id',
+        'status'
     ];
 
     protected $appends =

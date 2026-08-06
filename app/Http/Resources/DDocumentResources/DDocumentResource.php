@@ -14,6 +14,19 @@ class DDocumentResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'description' => $this->description,
+            'status' => $this->status,
+            'path' => $this->path,
+            'documentable_type' => $this->documentable_type,
+            'documentable_id' => $this->documentable_id,
+            'user_id' => $this->user_id,
+            'user' => $this->whenLoaded('user', $this->user),
+            'assets_file' => $this->assets_file,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
     }
 }

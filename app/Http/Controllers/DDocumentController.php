@@ -113,6 +113,34 @@ class DDocumentController extends Controller
         return response()->json(['message' => "Document a été supprimé avec succée."], 202);
     }
 
+    /**
+     * Update the status of a document.
+     *
+     * @param int $id
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function updateStatus(int $id, Request $request): JsonResponse
+    {
+        $request->validate([
+            'status' => 'required|string|in:' . implode(',', DDocument::STATUSES),
+        ]);
+
+        $DDocument = $this->DDocumentService
+            ->getDDocumentById($id, $this->DDocumentModel);
+
+        if (!$DDocument) {
+            return response()->json(['message' => self::PROPERTY_NOT_FOUND_MESSAGE], 404);
+        }
+
+        $DDocument->update(['status' => $request->status]);
+
+        return response()->json([
+            'message' => "Le statut du document a été mis à jour avec succès.",
+            'data' => new DDocumentResource($DDocument->fresh())
+        ], 200);
+    }
+
     public function viewDocument(int $idFile)
     {
         $dFile = $this->DDocumentService
