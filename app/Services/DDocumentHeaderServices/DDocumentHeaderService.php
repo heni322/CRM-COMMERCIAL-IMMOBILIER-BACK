@@ -195,7 +195,15 @@ class DDocumentHeaderService
 
     public function getDDocumentHeaderById(int $id, DDocumentHeader $DDocumentHeaderModel)
     {
-        return $DDocumentHeaderModel::where('id', $id)->first();
+        // Eager-load everything DDocumentLineResource touches. Without this the
+        // detail screen fired 3 extra queries per line (property, its type, its images).
+        return $DDocumentHeaderModel::where('id', $id)
+            ->with([
+                'documentLines.property.propertyType',
+                'documentLines.property.images',
+                'documentLines.parkingLine',
+            ])
+            ->first();
     }
 
     public function getDDocumentHeaders(DDocumentHeader $DDocumentHeaderModel, $request)
@@ -539,10 +547,43 @@ class DDocumentHeaderService
         }
     }
 
+    /**
+     * Salutation constants used on generated documents.
+     *
+     * CIVILITY_NEUTRAL is the safe default: it never asserts a gender we cannot
+     * prove from the data.
+     */
+    private const CIVILITY_NEUTRAL = 'Monsieur / Madame';
+    private const CIVILITY_FEMALE  = 'Madame';
+    private const CIVILITY_MALE    = 'Monsieur';
+
+    /**
+     * Single source of truth for the salutation printed on every document.
+     *
+     * Why we do NOT map a stored 'Mr' to "Monsieur":
+     * migration 2026_06_01_000000_add_civility_to_d_clients_table added
+     * `civility` with `->default('Mr')`, so every client created before that
+     * date was silently backfilled as 'Mr'. The client form also pre-selects
+     * 'Mr'. A stored 'Mr' therefore means "nobody ever chose", not "this client
+     * is male" - which is why a female client such as "warda" was being
+     * addressed as "Monsieur". Only an explicit 'Mme' is trustworthy, because
+     * it can only be set deliberately.
+     *
+     * Once civility holds real data for every client, mapping 'mr' to
+     * self::CIVILITY_MALE below is the only change required.
+     */
+    private function resolveCivility(?string $civility): string
+    {
+        return match (strtolower(trim((string) $civility))) {
+            'mme', 'madame', 'mrs', 'ms' => self::CIVILITY_FEMALE,
+            default => self::CIVILITY_NEUTRAL,
+        };
+    }
+
     public function showDataInPlaceholders(&$skeleton, $DDocumentHeader)
     {
         $placeholders = $this->placeHolderData($DDocumentHeader);
-        $this->migrateLegacyCivility($skeleton, $placeholders['client_civility'] ?? 'Monsieur');
+        $this->migrateLegacyCivility($skeleton, $placeholders['client_civility'] ?? self::CIVILITY_NEUTRAL);
         $this->changeDataPlaceholders($skeleton, $placeholders);
     }
 
@@ -567,9 +608,16 @@ class DDocumentHeaderService
                         $field['data']
                     );
                     $field['data'] = str_replace('Mr / Mrs :', $civility . ' :', $field['data']);
-                    // Handle "Mr :" alone (old format)
+                    // Handle "Mr :" alone (old format). Derive the abbreviation from the
+                    // resolved civility instead of re-deciding gender here, so this helper
+                    // can never disagree with resolveCivility().
                     if (strpos($field['data'], 'Mr :') !== false && strpos($field['data'], '{client_civility}') === false) {
-                        $field['data'] = preg_replace('/(?<=>)\s*Mr\s*:/', ' ' . ($civility === 'Madame' ? 'Mme' : 'Mr') . ' :', $field['data']);
+                        $abbreviation = match ($civility) {
+                            self::CIVILITY_FEMALE => 'Mme',
+                            self::CIVILITY_MALE   => 'Mr',
+                            default               => 'Mr / Mme',
+                        };
+                        $field['data'] = preg_replace('/(?<=>)\s*Mr\s*:/', ' ' . $abbreviation . ' :', $field['data']);
                     }
                 }
             }
@@ -583,17 +631,22 @@ class DDocumentHeaderService
         {
             $parking = $this->parkingParagraph($documentLine[1]);
         }
-        $project = DProject::where('id',$DDocumentHeader->project_ids[0])->first();
-        $amount = number_format($DDocumentHeader['amount_total'], 2, ',', '');
+        $projectIds = $DDocumentHeader->project_ids;
+        $project = (!empty($projectIds)) ? DProject::where('id', $projectIds[0])->first() : null;
+        $amount = number_format($DDocumentHeader['amount_total'] ?? 0, 2, ',', '');
         $letterAmount = $this->numberToWordFrench($amount);
+        $firstLine = $documentLine->first();
         return   [
             'society_name' => $DDocumentHeader->creator->name ?? '',
             'date_document' => Carbon::parse($DDocumentHeader->date_document)->format('d/m/Y'),
-            'client_name' => $DDocumentHeader->client->name,
-            'client_civility' => $DDocumentHeader->client->civility === 'Mme' ? 'Madame' : 'Monsieur',
-            'nature_document' => $nature->entitled,
-            'property_name' => $documentLine[0]->entitled_property ?? null,
-            'property_number' => $documentLine[0]->property->number ?? null,
+            'client_name' => $DDocumentHeader->client->name ?? '',
+            'client_civility' => $this->resolveCivility($DDocumentHeader->client->civility ?? null),
+            'nature_document' => $nature->entitled ?? '',
+            'property_name' => $firstLine->entitled_property ?? null,
+            'property_number' => $firstLine?->property->number ?? null,
+            // {property_type} exists in the skeletons but was never supplied,
+            // rendering "de type  de la <projet>" with a hole in the sentence.
+            'property_type' => $firstLine?->property?->propertyType?->entitled ?? '',
             'parking' => (isset($parking))?$parking:'',
             'project_name' => $project->entitled ?? null,
             'project_address' => $project->address ?? null,
@@ -727,9 +780,14 @@ class DDocumentHeaderService
     {
         if (Storage::exists($path)) {
             $content = Storage::disk('local')->get($path);
-
+            // Strip UTF-8 BOM if present
+            $content = preg_replace('/^\x{FEFF}/u', '', $content);
             $skeleton = json_decode($content, true);
         } else {
+            $skeleton = null;
+        }
+        // Fallback to template skeleton if stored JSON was missing or corrupted
+        if (!is_array($skeleton)) {
             $skeleton = $this->getSkeleton($DDocumentHeader);
         }
         $this->showDataInPlaceholders($skeleton, $DDocumentHeader);
@@ -739,9 +797,16 @@ class DDocumentHeaderService
     public function getSkeleton($DDocumentHeader): array
     {
         $skeletonName = $this->getNatureOfDocument($DDocumentHeader->nature);
-        return json_decode(file_get_contents(
+        $content = file_get_contents(
             storage_path('Skeletons/skeleton_'.$skeletonName.'.json')
-        ), true);
+        );
+        // Strip UTF-8 BOM if present to avoid json_decode returning null
+        $content = preg_replace('/^\x{FEFF}/u', '', $content);
+        $decoded = json_decode($content, true);
+        if (!is_array($decoded)) {
+            throw new \RuntimeException("Invalid skeleton JSON for '{$skeletonName}': " . json_last_error_msg());
+        }
+        return $decoded;
     }
     public function calculeDocumentHeader($data)
     {

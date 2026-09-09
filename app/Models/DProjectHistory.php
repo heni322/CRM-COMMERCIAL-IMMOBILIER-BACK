@@ -14,7 +14,6 @@ class DProjectHistory extends Model
     protected $fillable = [
         'entitled',
         'description',
-        'documentable',
         'color',
         'creator',
         'property',

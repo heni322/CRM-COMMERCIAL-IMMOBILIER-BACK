@@ -15,7 +15,6 @@ class DImage extends Model
     protected $fillable = [
         'name',
         'description',
-        'documentable',
         'user_id',
         'path',
         'imageable_type',

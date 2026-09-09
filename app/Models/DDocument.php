@@ -27,7 +27,6 @@ class DDocument extends Model
     protected $fillable = [
         'name',
         'description',
-        'documentable',
         'user_id',
         'path',
         'documentable_type',

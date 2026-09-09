@@ -28,7 +28,10 @@ class DProperty extends Model
         'piece_number',
         'state',
         'reference',
-        'number'
+        // FIX: 'number' was declared fillable but d_properties has no such column.
+        // It broke every ModelFilter search() (SQLSTATE 42S22 - 1054). If the
+        // business really needs a bien number, add a migration for it first,
+        // then re-add it here.
     ];
 
     protected $hidden = [

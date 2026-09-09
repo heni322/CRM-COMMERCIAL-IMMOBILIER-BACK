@@ -36,17 +36,41 @@ class DDocumentLineResource extends JsonResource
             'registration_fees_compl',
             'total_fees',
             'discount',
-            'qte'
-            ];
+            'qte',
+        ];
+
+        // PPreference::first() was queried once per formatted column, per line
+        // (19 queries x N lines). One lookup is enough.
+        $round = PPreference::first()?->round ?? 2;
+
         foreach ($columnsToFormat as $column) {
             if (isset($item->$column)) {
-                $item->$column = round($item->$column,PPreference::first()->pluck('round')[0]);
+                $item->$column = round($item->$column, $round);
             }
         }
 
-        return [...$item->toArray(),
-        "property_type" => $this->property->propertyType->entitled,
-        "parking" => $this->parkingLine
-    ];
+        $property = $this->property;
+
+        return [
+            ...$item->toArray(),
+
+            // Null-safe: a line whose property was deleted no longer 500s the
+            // whole document detail screen.
+            'property_type' => $property?->propertyType?->entitled,
+
+            // Compact payload so the document detail screen can show a thumbnail
+            // and link through to the bien. Eager-loaded in
+            // DDocumentHeaderService::getDDocumentHeaderById() - do not lazy-load here.
+            'property' => $property ? [
+                'id'        => $property->id,
+                'entitled'  => $property->entitled,
+                'reference' => $property->reference,
+                'surface'   => $property->surface,
+                'state'     => $property->getRawOriginal('state'),
+                'image'     => $property->images->first()?->assets_file,
+            ] : null,
+
+            'parking' => $this->parkingLine,
+        ];
     }
 }

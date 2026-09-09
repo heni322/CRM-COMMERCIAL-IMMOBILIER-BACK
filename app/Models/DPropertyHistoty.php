@@ -13,10 +13,8 @@ class DPropertyHistoty extends Model
     protected $fillable = [
         'entitled',
         'description',
-        'documentable',
         'color',
         'creator',
-        'property',
         'd_property_id',
         'icon'
     ];

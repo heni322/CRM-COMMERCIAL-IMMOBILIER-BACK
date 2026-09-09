@@ -29,7 +29,6 @@ class StoreDOpointmentRequest extends FormRequest
             'd_document_header_id' => 'nullable|exists:d_document_headers,id',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-            'background_color' => 'nullable|string',
             'list_properties' => 'nullable|array'
         ];
     }

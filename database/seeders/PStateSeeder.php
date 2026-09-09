@@ -77,7 +77,7 @@ class PStateSeeder extends Seeder
             ],
             [
                 'state' => 8,
-                'entitled' => 'Validé',
+                'entitled' => 'Validée',
                 'description' => 'Document validé',
                 'model' => 'DDocumentHeader',
                 'color' => 'success',

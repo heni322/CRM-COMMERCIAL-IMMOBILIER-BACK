@@ -19,8 +19,7 @@ class DOpointment extends Model
         'start_date',
         'end_date',
         'state',
-        'd_client_id',
-        'background_color'
+        'd_client_id'
     ];
 
     public function client(): BelongsTo
